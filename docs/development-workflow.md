@@ -1,0 +1,293 @@
+# Lifelong Apprentice — Development Workflow
+
+**Created:** December 6, 2026\
+**Version:** 1.0\
+**Environment:** macOS
+
+## 1. Purpose
+
+Establish a consistent, repeatable workflow for developing, testing and maintaining the Lifelong Apprentice website.
+
+## 2. Development environment
+
+| Tool | Version at initial setup |
+|---|---|
+| Git | 2.54.0 |
+| Homebrew | 7.0.15 |
+| Hugo | 0.171.1 |
+| VS Code | 1.105.1 |
+| Blowfish | v3.12.0-1-g2ae3b792 |
+| ExifTool | 13.66 |
+
+Verify installed versions:
+
+```bash
+git --version
+brew --version
+hugo version
+code --version
+exiftool -ver
+```
+
+## 3. Starting a development session
+
+Navigate to the repository:
+
+```bash
+cd ~/src/github/lifelongapprentice
+```
+
+Confirm the working directory and repository status:
+
+```bash
+pwd
+git status
+git log --oneline -5
+```
+
+Review existing local changes before pulling updates or starting new work.
+
+When appropriate, synchronize with GitHub:
+
+```bash
+git pull --ff-only origin main
+```
+
+## 4. Local development server
+
+Use two terminal sessions.
+
+### Terminal 1 — Hugo server
+
+```bash
+hugo server --buildDrafts
+```
+
+Access the website at:
+
+http://localhost:1313/
+
+Hugo automatically rebuilds the website when source files change.
+
+Stop the server using Ctrl+C.
+
+### Terminal 2 — Development
+
+Use the second terminal for:
+
+- Git operations.
+- Creating content.
+- Editing configuration.
+- Preparing photographs.
+- Running verification commands.
+
+Open the repository in VS Code:
+
+```bash
+code .
+```
+
+## 5. Creating content
+
+### Create a new content section
+
+```bash
+hugo new content behind-the-mix/_index.md
+```
+
+The `_index.md` file defines a section landing page.
+
+### Create a new article
+
+```bash
+hugo new content behind-the-mix/learning-to-listen/index.md
+```
+
+The article uses a Hugo leaf bundle.
+
+Example structure:
+
+```text
+content/
+└── behind-the-mix/
+    ├── _index.md
+    └── learning-to-listen/
+        ├── index.md
+        └── featured.jpg
+```
+
+New content should remain in draft until reviewed and approved.
+
+The commands above are examples of the existing section and article. Use new paths when creating additional content.
+
+## 6. Configuration management
+
+Project configuration is maintained in:
+
+```text
+config/_default/
+```
+
+| File | Purpose |
+|---|---|
+| hugo.toml | Core Hugo configuration |
+| languages.en.toml | Language and author information |
+| params.toml | Blowfish appearance and behavior |
+| menus.en.toml | Website navigation |
+| markup.toml | Markdown rendering configuration |
+| module.toml | Hugo module configuration |
+
+Do not modify upstream Blowfish files directly.
+
+Make project-specific changes in the project's configuration or override directories.
+
+## 7. Testing changes
+
+Review changes in the local browser before committing.
+
+### Desktop testing
+
+- Homepage.
+- Navigation menu.
+- Section pages.
+- Article pages.
+- Featured photographs.
+- Hero images.
+- Text readability.
+
+### Mobile testing
+
+In Firefox, open Responsive Design Mode using:
+
+Cmd + Option + M
+
+Test representative viewport sizes:
+
+- 320 × 480 pixels.
+- 390 × 844 pixels.
+
+Check navigation, image rendering, text wrapping and horizontal overflow.
+
+### Production build
+
+```bash
+hugo --environment production
+```
+
+Inspect the generated website:
+
+```bash
+ls -lh public/
+```
+
+Production builds normally exclude draft content.
+
+Review build warnings and verify that navigation does not link to unpublished pages.
+
+The generated `public/` directory must not be committed to Git.
+
+## 8. Git workflow
+
+### Inspect changes
+
+```bash
+git status
+git diff
+```
+
+### Stage approved files
+
+```bash
+git add config/_default/params.toml
+```
+
+Prefer explicitly staging files rather than indiscriminately using `git add .`.
+
+### Review staged changes
+
+```bash
+git diff --cached
+```
+
+### Commit
+
+```bash
+git commit -m "Enable large hero images for articles"
+```
+
+Use descriptive commit messages that explain the purpose of the change.
+
+### Push
+
+```bash
+git push origin main
+```
+
+### Verify
+
+```bash
+git status
+git log --oneline -5
+```
+
+Confirm that local and remote branches are synchronized.
+
+## 9. Theme management
+
+Blowfish is maintained as a Git submodule.
+
+Inspect its current state:
+
+```bash
+git submodule status
+```
+
+When cloning the repository into a new environment:
+
+```bash
+git clone --recurse-submodules https://github.com/Epaphras1/lifelongapprentice.git
+```
+
+If the repository was cloned without its submodules:
+
+```bash
+git submodule update --init --recursive
+```
+
+Theme upgrades should be deliberate, reviewed and tested before committing a new submodule version.
+
+## 10. Privacy and publication
+
+The GitHub repository is public.
+
+Setting `draft = true` prevents normal Hugo publication but does not make source files private on GitHub.
+
+Before pushing:
+
+- Review article content.
+- Sanitize photograph metadata.
+- Inspect photographs for visible sensitive information.
+- Confirm publication permission where necessary.
+- Exclude credentials, private information and unfinished sensitive content.
+
+## 11. Ending a development session
+
+- Review the local website.
+- Inspect Git changes.
+- Commit and push approved changes.
+- Identify unfinished local work.
+- Update the decision log when necessary.
+- Record new issues and expenses.
+- Identify the next development milestone.
+
+## 12. Development philosophy
+
+Understand before implementing.
+
+Learn by doing.
+
+Build incrementally, test changes and prefer simple, maintainable solutions.
+
+The objective is not simply to build a website, but to understand how it works.
+
+**Always curious. Always learning.**
