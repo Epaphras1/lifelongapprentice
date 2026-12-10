@@ -1,7 +1,8 @@
 # Lifelong Apprentice — Development Workflow
 
 **Created:** December 6, 2026\
-**Version:** 1.0\
+**Last updated:** December 10, 2026\
+**Version:** 1.1\
 **Environment:** macOS
 
 ## 1. Purpose
@@ -46,6 +47,10 @@ git log --oneline -5
 ```
 
 Review existing local changes before pulling updates or starting new work.
+
+Review [PROJECT-STATUS.md](PROJECT-STATUS.md) to understand
+the current project checkpoint, outstanding work and the
+next development milestone.
 
 When appropriate, synchronize with GitHub:
 
@@ -272,13 +277,19 @@ Before pushing:
 
 ## 11. Ending a development session
 
-- Review the local website.
+- Review the local website when website changes have been made.
 - Inspect Git changes.
-- Commit and push approved changes.
 - Identify unfinished local work.
 - Update the decision log when necessary.
 - Record new issues and expenses.
 - Identify the next development milestone.
+- Update [PROJECT-STATUS.md](PROJECT-STATUS.md) with the
+  session accomplishments, outstanding work and next steps.
+- Stage and review approved changes.
+- Run `git diff --cached --check` before committing.
+- Commit and push approved changes.
+- Verify the final repository status and synchronization
+  with GitHub.
 
 ## 12. Development philosophy
 
