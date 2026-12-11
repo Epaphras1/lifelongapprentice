@@ -1,7 +1,8 @@
 # Lifelong Apprentice — Technical Architecture
 
 **Created:** December 6, 2026\
-**Version:** 1.0\
+**Last updated:** December 11, 2026\
+**Version:** 1.1\
 **Status:** Under development
 
 ## 1. Project overview
@@ -124,12 +125,28 @@ Hugo Gallery serves as visual inspiration rather than an additional installed th
 
 ## 7. Content architecture
 
-Content is organized into thematic sections.
+Content is organized into standalone pages and thematic learning sections.
 
-The first section under development is Behind the Mix, documenting experiences in live sound and audio engineering.
+### Standalone pages
+
+Standalone pages provide general information about the website and its purpose.
+
+The About page introduces Lifelong Apprentice, its learning philosophy and the motivation for documenting the journey.
+
+Standalone pages are accessible through the website navigation but are excluded from the homepage recent articles list.
+
+### Thematic learning sections
+
+The first learning section is Behind the Mix, documenting experiences in live sound and audio engineering.
+
+Individual articles use Hugo leaf bundles, allowing photographs and article content to be maintained together.
+
+### Current content structure
 
 ```text
 content/
+├── about/
+│   └── index.md
 └── behind-the-mix/
     ├── _index.md
     └── learning-to-listen/
@@ -137,7 +154,27 @@ content/
         └── featured.jpg
 ```
 
-Individual articles use Hugo leaf bundles, allowing photographs and article content to be maintained together.
+### Homepage content selection
+
+The Blowfish `mainSections` parameter explicitly defines which content sections are included in the homepage recent articles list.
+
+The configuration is maintained in `config/_default/params.toml`:
+
+```toml
+mainSections = ["behind-the-mix"]
+```
+
+Additional learning sections should be added to this configuration when they are intended to appear in the homepage recent articles list.
+
+Standalone pages should remain excluded unless the website design requirements change.
+
+### Page presentation
+
+Standalone pages use native Blowfish front matter parameters to control their presentation independently of the global article settings.
+
+The About page disables article-specific metadata, hero images and article pagination.
+
+No custom HTML, CSS, JavaScript or upstream theme modifications are required.
 
 ## 8. Development principles
 

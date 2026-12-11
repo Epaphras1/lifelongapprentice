@@ -1,8 +1,8 @@
 # Lifelong Apprentice — Known Issues
 
 **Created:** December 6, 2026\
-**Version:** 1.1\
-**Last updated:** December 10, 2026
+**Version:** 1.2\
+**Last updated:** December 11, 2026
 
 ## 1. Purpose
 
@@ -65,6 +65,7 @@ WARN Module "blowfish" is not compatible with this Hugo version:
 - Featured photographs and hero images render correctly.
 - Additional production builds completed successfully on December 10, 2026.
 - A production build using a fresh temporary destination also completed successfully.
+- The December 11 fresh production build completed successfully after adding the About page.
 - The compatibility warning remains present.
 
 **Impact:**
@@ -171,6 +172,29 @@ Using a temporary destination allows production output to be inspected independe
 - Original featured photograph and two generated image variants were present in the fresh build.
 - Git working tree remained clean following production builds.
 
+**December 11, 2026 validation results:**
+
+| Metric | Result |
+|---|---|
+| Pages | 18 |
+| Paginator pages | 0 |
+| Non-page files | 1 |
+| Static files | 7 |
+| Processed images | 2 |
+| Aliases | 2 |
+| Fresh build time | 69 ms |
+| Production build | Successful |
+| Compatibility warning | Present |
+
+**Completed validation:**
+
+- About page approved and draft flag disabled.
+- Fresh production build completed successfully.
+- About, Behind the Mix and Learning to Listen HTML files generated.
+- Homepage links to these pages matched generated content paths.
+- Local homepage recent articles list retained the existing article and excluded About.
+- Website source changes remained uncommitted at the time of validation.
+
 **Build artifact observation:**
 
 The existing public directory contained four generated image variants for the first article, while the fresh production build contained only two.
@@ -189,9 +213,9 @@ This demonstrates the importance of using a clean output directory when validati
 - [ ] Generated files remain excluded from source control.
 - [ ] Production URLs use the intended domain.
 
-Navigation validation for Behind the Mix has been completed under LA-003. Full website navigation validation remains outstanding.
+Navigation validation for Behind the Mix has been completed under LA-003. The December 11 fresh build also verified homepage links to About and the existing learning content. Full website navigation validation remains outstanding.
 
-The clean Git working tree provides initial evidence that production builds do not introduce tracked changes. Source control exclusion should be explicitly verified during final release validation.
+The clean Git working tree following the December 10 production builds provides initial evidence that production builds do not introduce tracked changes. Source control exclusion should be explicitly verified during final release validation.
 
 **Outstanding validation:**
 
@@ -294,6 +318,12 @@ Initial responsive design testing was completed using Firefox Responsive Design 
 - 390 × 844 pixels.
 
 Homepage, section and article layouts rendered successfully during initial visual testing.
+
+**December 11, 2026 update:**
+
+- About page responsive layouts reviewed at 320 × 480, 390 × 844 and 768 × 1024 pixels.
+- Light and dark appearance modes reviewed successfully.
+- Physical device testing remains outstanding.
 
 **Outstanding validation:**
 

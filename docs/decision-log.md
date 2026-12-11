@@ -1,7 +1,8 @@
 # Lifelong Apprentice — Technical Decision Log
 
 **Created:** December 6, 2026\
-**Version:** 1.0
+**Last updated:** December 11, 2026\
+**Version:** 1.1
 
 ## 1. Purpose
 
@@ -22,14 +23,17 @@ Decisions may be revisited as requirements change or new knowledge is acquired.
 | LA-TD-005 | Manage Blowfish as a Git submodule | 2026-12-05 | Implemented |
 | LA-TD-006 | Separate project and theme configuration | 2026-12-05 | Implemented |
 | LA-TD-007 | Use GitHub Pages for hosting | 2026-12-05 | Planned |
-| LA-TD-008 | Organize articles using Hugo leaf bundles | 2026-12-06 | Implemented locally |
+| LA-TD-008 | Organize articles using Hugo leaf bundles | 2026-12-06 | Implemented |
 | LA-TD-009 | Establish a photography preparation workflow | 2026-12-06 | Validated |
 | LA-TD-010 | Preserve ICC profiles during metadata removal | 2026-12-06 | Validated |
 | LA-TD-011 | Review drafts before pushing to GitHub | 2026-12-06 | Implemented |
 | LA-DD-001 | Select the big article hero style | 2026-12-06 | Implemented |
 | LA-DD-002 | Use the profile homepage layout | 2026-12-06 | Implemented |
-| LA-DD-003 | Introduce navigation incrementally | 2026-12-06 | Implemented locally |
-| LA-TD-012 | Maintain documentation alongside source code | 2026-12-06 | In progress |
+| LA-DD-003 | Introduce navigation incrementally | 2026-12-06 | Implemented |
+| LA-TD-012 | Maintain documentation alongside source code | 2026-12-06 | Implemented; ongoing maintenance |
+| LA-TD-013 | Explicitly configure homepage learning sections | 2026-12-11 | Validated locally |
+| LA-TD-014 | Use clean destinations for production validation | 2026-12-11 | Validated |
+| LA-DD-004 | Use standalone page presentation | 2026-12-11 | Validated locally |
 
 ## 3. Technical decisions
 
@@ -174,7 +178,9 @@ learning-to-listen/
 - Support Hugo page resources.
 - Enable native Blowfish featured image detection.
 
-**Status:** Implemented and validated locally.
+**Validation:** First article committed and pushed (ef67477); fresh production build verified.
+
+**Status:** Implemented.
 
 ### LA-TD-009 — Photography preparation workflow
 
@@ -253,7 +259,54 @@ The GitHub repository is public. Hugo's draft setting prevents normal website pu
 - Make future maintenance easier.
 - Develop technical documentation skills.
 
-**Status:** In progress.
+**Status:** Implemented; ongoing maintenance.
+
+### LA-TD-013 — Explicit homepage content selection
+
+**Date:** December 11, 2026
+
+**Context:** Standalone pages provide general website information rather than learning articles.
+
+**Decision:** Explicitly configure homepage recent article sections using native Blowfish `mainSections`.
+
+**Configuration:** `config/_default/params.toml`
+
+```toml
+mainSections = ["behind-the-mix"]
+```
+
+**Alternative considered:** Rely on automatic selection of the section with the most articles.
+
+**Rationale:** Maintain predictable homepage content, exclude standalone pages and avoid custom templates or upstream changes.
+
+**Trade-off:** Additional learning sections must be added explicitly when intended to appear in recent articles.
+
+**Validation:** Local homepage retained the Behind the Mix article and excluded About. Fresh production build succeeded and retained the existing article link.
+
+**Status:** Validated locally; commit pending.
+
+### LA-TD-014 — Clean production build destinations
+
+**Date:** December 11, 2026
+
+**Context:** December 10 production validation identified obsolete generated image variants in an existing output directory.
+
+**Decision:** Use a clean temporary destination for production validation and a clean output destination for deployment artifacts.
+
+```bash
+BUILD_DIR=$(mktemp -d)
+hugo --environment production --destination "$BUILD_DIR"
+```
+
+**Rationale:** Avoid stale output artifacts and inspect the current build independently.
+
+**Trade-off:** Temporary output directories require separate inspection and eventual cleanup.
+
+**Validation:** Fresh production builds succeeded on December 10 (17 pages) and December 11 (18 pages). About, Behind the Mix and Learning to Listen HTML files were verified on December 11.
+
+**References:** development-workflow.md; known-issues.md (LA-005).
+
+**Status:** Validated.
 
 ## 4. Visual design decisions
 
@@ -316,7 +369,7 @@ The GitHub repository is public. Hugo's draft setting prevents normal website pu
 
 ### LA-DD-003 — Incremental navigation
 
-**Decision:** Introduce navigation items as their associated content sections are developed.
+**Decision:** Introduce navigation items incrementally as their associated standalone pages or content sections are developed and approved for publication.
 
 **Initial navigation item:** Behind the Mix.
 
@@ -337,7 +390,36 @@ The GitHub repository is public. Hugo's draft setting prevents normal website pu
 
 Menu weights use increments of 10 as an initial convention.
 
-**Status:** Implemented locally. Commit and publication pending content approval.
+**Validation:** Behind the Mix navigation passed production validation on December 10. About navigation passed local and fresh-build path checks on December 11; its commit is pending.
+
+**Status:** Implemented.
+
+### LA-DD-004 — Standalone page presentation
+
+**Date:** December 11, 2026
+
+**Context:** The About page introduces the website and its learning philosophy rather than documenting an individual learning experience.
+
+**Decision:** Use a standalone Hugo leaf bundle with native Blowfish front matter overrides.
+
+**Content path:** `content/about/index.md`
+
+```toml
+showDate = false
+showAuthor = false
+showReadingTime = false
+showWordCount = false
+showPagination = false
+showHero = false
+```
+
+**Alternatives considered:** Retain default article presentation or introduce a custom layout.
+
+**Rationale:** Maintain a focused reading experience, omit article-specific metadata and preserve global article settings without custom code.
+
+**Validation:** Desktop and responsive layouts (320 × 480, 390 × 844 and 768 × 1024), light and dark modes and local navigation reviewed. Draft flag disabled after approval. Fresh production build generated About successfully. Physical mobile testing remains outstanding.
+
+**Status:** Validated locally; commit pending.
 
 ## 5. Development milestones
 
@@ -348,6 +430,11 @@ Menu weights use increments of 10 as an initial convention.
 | 2026-12-05 | 34bb18c | Install and configure Blowfish theme |
 | 2026-12-06 | a45c3c7 | Update website author name |
 | 2026-12-06 | 6154b47 | Enable large hero images for articles |
+| 2026-12-10 | ef67477 | Complete first Behind the Mix article |
+| 2026-12-10 | dc13d8b | Establish project status and session continuity documentation |
+| 2026-12-10 | 18f7348 | Integrate project status into development workflow |
+| 2026-12-10 | e7e7f06 | Reconcile known issues following production validation |
+| 2026-12-10 | 08a67c1 | Update project status following documentation maintenance |
 
 ## 6. Decision record template
 

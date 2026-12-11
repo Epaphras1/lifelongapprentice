@@ -1,8 +1,8 @@
 # Lifelong Apprentice — Development Workflow
 
 **Created:** December 6, 2026\
-**Last updated:** December 10, 2026\
-**Version:** 1.1\
+**Last updated:** December 11, 2026\
+**Version:** 1.2\
 **Environment:** macOS
 
 ## 1. Purpose
@@ -125,6 +125,37 @@ New content should remain in draft until reviewed and approved.
 
 The commands above are examples of the existing section and article. Use new paths when creating additional content.
 
+### Create a standalone page
+
+```bash
+hugo new content about/index.md
+```
+
+Standalone pages provide general website information rather than documenting individual learning experiences.
+
+Review the available native Blowfish front matter parameters to determine which article-specific presentation features should be disabled.
+
+Avoid changing global article settings to accommodate an individual standalone page.
+
+Keep new pages in draft until their content and presentation have been reviewed and approved.
+
+### Homepage recent articles
+
+The learning sections displayed in the homepage recent articles list are explicitly configured in `config/_default/params.toml`.
+
+```toml
+mainSections = ["behind-the-mix"]
+```
+
+When creating a new learning section:
+
+- Determine whether the section should appear in the homepage recent articles list.
+- Update `mainSections` when appropriate.
+- Verify that standalone pages remain excluded.
+- Confirm that existing articles continue to appear correctly.
+
+Coordinate navigation changes with the publication status of the associated content.
+
 ## 6. Configuration management
 
 Project configuration is maintained in:
@@ -160,7 +191,7 @@ Review changes in the local browser before committing.
 - Hero images.
 - Text readability.
 
-### Mobile testing
+### Mobile and responsive testing
 
 In Firefox, open Responsive Design Mode using:
 
@@ -168,10 +199,21 @@ Cmd + Option + M
 
 Test representative viewport sizes:
 
-- 320 × 480 pixels.
-- 390 × 844 pixels.
+- 320 × 480 pixels — small mobile.
+- 390 × 844 pixels — smartphone.
+- 768 × 1024 pixels — tablet.
 
 Check navigation, image rendering, text wrapping and horizontal overflow.
+
+Verify standalone pages, section pages and article layouts where applicable.
+
+### Appearance testing
+
+Review both light and dark modes when introducing new pages or making visual configuration changes.
+
+Check text readability, navigation, headings, article cards and image rendering.
+
+Responsive browser testing does not replace physical mobile device testing before public launch.
 
 ### Production build
 
@@ -190,6 +232,21 @@ Production builds normally exclude draft content.
 Review build warnings and verify that navigation does not link to unpublished pages.
 
 The generated `public/` directory must not be committed to Git.
+
+### Fresh production build validation
+
+Use a clean temporary destination when validating production artifacts.
+
+```bash
+BUILD_DIR=$(mktemp -d)
+hugo --environment production --destination "$BUILD_DIR"
+```
+
+Inspect the generated HTML files and verify that navigation links correspond to published content.
+
+A successful production build does not guarantee that an existing output directory contains only current build artifacts.
+
+Use a clean output destination when preparing deployment artifacts.
 
 ## 8. Git workflow
 
