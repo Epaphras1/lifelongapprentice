@@ -1,8 +1,8 @@
 # Lifelong Apprentice — Technical Decision Log
 
 **Created:** December 6, 2026\
-**Last updated:** December 11, 2026\
-**Version:** 1.1
+**Last updated:** December 13, 2026\
+**Version:** 1.2
 
 ## 1. Purpose
 
@@ -31,9 +31,11 @@ Decisions may be revisited as requirements change or new knowledge is acquired.
 | LA-DD-002 | Use the profile homepage layout | 2026-12-06 | Implemented |
 | LA-DD-003 | Introduce navigation incrementally | 2026-12-06 | Implemented |
 | LA-TD-012 | Maintain documentation alongside source code | 2026-12-06 | Implemented; ongoing maintenance |
-| LA-TD-013 | Explicitly configure homepage learning sections | 2026-12-11 | Validated locally |
+| LA-TD-013 | Explicitly configure homepage learning sections | 2026-12-11 | Implemented |
 | LA-TD-014 | Use clean destinations for production validation | 2026-12-11 | Validated |
-| LA-DD-004 | Use standalone page presentation | 2026-12-11 | Validated locally |
+| LA-DD-004 | Use standalone page presentation | 2026-12-11 | Implemented |
+| LA-TD-015 | Adopt minimal upstream Blowfish compatibility upgrade | 2026-12-13 | Validated locally |
+| LA-TD-016 | Adopt SRE as a guiding engineering philosophy | 2026-12-13 | Approved; implementation ongoing |
 
 ## 3. Technical decisions
 
@@ -283,7 +285,9 @@ mainSections = ["behind-the-mix"]
 
 **Validation:** Local homepage retained the Behind the Mix article and excluded About. Fresh production build succeeded and retained the existing article link.
 
-**Status:** Validated locally; commit pending.
+**Git commit:** 65873b5
+
+**Status:** Implemented.
 
 ### LA-TD-014 — Clean production build destinations
 
@@ -307,6 +311,62 @@ hugo --environment production --destination "$BUILD_DIR"
 **References:** development-workflow.md; known-issues.md (LA-005).
 
 **Status:** Validated.
+
+### LA-TD-015 — Minimal upstream Blowfish compatibility upgrade
+
+**Date:** December 13, 2026
+
+**Context:** Hugo 0.171.1 exceeded the theme's declared maximum of 0.171.0, producing the warning tracked as LA-001.
+
+**Decision:** Pin the Blowfish submodule to upstream merged PR #3194, revision `8c1b9f84606b97f9fa3ca474daf9f6fe98c0b49f`, retaining Hugo 0.171.1+withdeploy.
+
+**Alternatives considered:** Downgrade Hugo; adopt the latest upstream main revision with unrelated dependency changes; retain the existing warning. Editing upstream compatibility declarations locally was rejected.
+
+**Rationale:** Adopt the smallest reviewed upstream change that addresses the warning, preserve upstream separation and minimize regression risk. The selected revision changes only config.toml and release-versions/hugo-latest.txt relative to the previous revision.
+
+**Trade-offs:** The selected revision is untagged. The extended-build requirement remains independently unverified. Review future tagged releases before further upgrades.
+
+**Validation:** Fresh production build succeeded in 69 ms without the warning; all output counts matched the December 12 baseline (21 pages). Existing development server rebuilt in 125 ms without an observed warning. All nine manual regression checks passed. Full production release validation remains outstanding.
+
+**Rollback:** Previous revision `2ae3b7921a5ec51b3d5234788825373db50575b5`. Restore the previous submodule revision and coordinate the parent repository gitlink if rolling back after commit; repeat build and regression tests.
+
+**Reference:** known-issues.md (LA-001).
+
+**Git commit:** Parent repository commit pending at this checkpoint.
+
+**Status:** Validated locally.
+
+### LA-TD-016 — Site Reliability Engineering philosophy
+
+**Date:** December 13, 2026
+
+**Context:** Lifelong Apprentice is both a personal website and a practical engineering learning environment. The long-term learning objective is to internalize reliability engineering as a way of thinking, not merely pursue an SRE job title.
+
+**Decision:** Adopt Site Reliability Engineering (SRE) as a guiding engineering philosophy, using [Google SRE](https://sre.google/) as the primary learning reference.
+
+**Rationale:** Connect practical development and operations to reliability engineering principles, develop independent engineering judgment and make reliability an integral part of technical decisions.
+
+**Approved principles:**
+
+- Design for reliability, simplicity and maintainability.
+- Understand systems before modifying them.
+- Make decisions based on evidence and measurement.
+- Evaluate risk and blast radius before implementing changes.
+- Prefer incremental, reversible and repeatable changes.
+- Validate new functionality and protect existing functionality through regression testing.
+- Establish meaningful reliability objectives and observability.
+- Automate repetitive operational work where appropriate.
+- Learn from failures through blameless investigation and reflection.
+- Balance reliability, complexity, cost and user experience.
+- Apply engineering practices proportionate to the scale of the system.
+
+**Implementation:** Incorporate the philosophy into README.md, development-workflow.md and ChatGPT project instructions. Explain relevant SRE principles during development sessions, connect theory with practice and encourage independent engineering judgment rather than dependence on AI-generated solutions.
+
+**Trade-offs:** Introduce practices incrementally as justified by the website's needs; avoid unnecessary tooling and operational complexity. Preserve the original project mission and motto.
+
+**Validation:** Adoption approved by the project owner on December 13. The Blowfish upgrade provides an initial practical example of baseline measurement, risk assessment, rollback planning and regression testing. Future operational practices remain to be implemented.
+
+**Status:** Approved; implementation ongoing.
 
 ## 4. Visual design decisions
 
@@ -390,7 +450,7 @@ hugo --environment production --destination "$BUILD_DIR"
 
 Menu weights use increments of 10 as an initial convention.
 
-**Validation:** Behind the Mix navigation passed production validation on December 10. About navigation passed local and fresh-build path checks on December 11; its commit is pending.
+**Validation:** Behind the Mix navigation passed production validation on December 10. About navigation passed local and fresh-build path checks on December 11; the About change was subsequently committed in 65873b5. Under the Hood navigation was added in 318dc63.
 
 **Status:** Implemented.
 
@@ -419,7 +479,9 @@ showHero = false
 
 **Validation:** Desktop and responsive layouts (320 × 480, 390 × 844 and 768 × 1024), light and dark modes and local navigation reviewed. Draft flag disabled after approval. Fresh production build generated About successfully. Physical mobile testing remains outstanding.
 
-**Status:** Validated locally; commit pending.
+**Git commit:** 65873b5
+
+**Status:** Implemented.
 
 ## 5. Development milestones
 
@@ -435,6 +497,8 @@ showHero = false
 | 2026-12-10 | 18f7348 | Integrate project status into development workflow |
 | 2026-12-10 | e7e7f06 | Reconcile known issues following production validation |
 | 2026-12-10 | 08a67c1 | Update project status following documentation maintenance |
+| 2026-12-11 | 65873b5 | Add About page and update project documentation |
+| 2026-12-13 | 318dc63 | Add Under the Hood section and update project documentation |
 
 ## 6. Decision record template
 

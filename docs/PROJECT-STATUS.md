@@ -2,7 +2,7 @@
 
 **Created:** December 10, 2026\
 **Last updated:** December 13, 2026\
-**Version:** 1.3
+**Version:** 1.5
 
 ## 1. Current checkpoint
 
@@ -10,27 +10,31 @@
 - Repository: https://github.com/Epaphras1/lifelongapprentice
 - Current phase: Content development and pre-deployment validation.
 - Website deployment: Pending.
-- Latest milestone: Under the Hood and its first article completed and validated locally.
-- Next milestone: Complete documentation and repository closeout, then prepare deployment.
+- Latest milestone: LA-001 resolved locally; controlled Blowfish upgrade and SRE documentation validated locally. Parent commit and push pending.
+- Next milestone: Understand GitHub Pages deployment architecture and prepare remaining release validation.
 
 ## 2. Project metrics
 
-| Metric | December 10 | December 11 | December 12 |
-|---|---|---|---|
-| Expenditure | $6.68 | $6.68 | $6.68 |
-| Git commits | 12 | 13 | 14 |
-| Foundational documents | 8 | 8 | 8 |
-| Completed articles | 1 | 1 | 2 |
-| Completed standalone pages | 0 | 1 | 1 |
-| Production pages | 17 | 18 | 21 |
-| Resolved registered issues | 2 | 2 | 2 |
-| Outstanding registered issues | 7 | 7 | 7 |
-| Development time | Not tracked | Not tracked | Approximately 60 minutes |
+| Metric | December 10 | December 11 | December 12 | December 13 (session 1 close) | December 13 (session 2 pre-commit) |
+|---|---|---|---| --- | --- |
+| Expenditure | $6.68 | $6.68 | $6.68 | $6.68 | $6.68 |
+| Git commits | 12 | 13 | 14 | 15 | 15 |
+| Foundational documents | 8 | 8 | 8 | 8 | 8 |
+| Completed articles | 1 | 1 | 2 | 2 | 2 |
+| Completed standalone pages | 0 | 1 | 1 | 1 | 1 |
+| Production pages | 17 | 18 | 21 | 21 | 21 |
+| Resolved registered issues | 2 | 2 | 2 | 2 | 3 |
+| Outstanding registered issues | 7 | 7 | 7 | 8 | 7 |
+| Development time | Not tracked | Not tracked | Approximately 60 minutes | 54 minutes (confirmed) | In progress; duration pending |
 
-These figures describe pre-commit session checkpoints. December 12
-session duration is estimated, not precisely tracked. LA-010 was
-registered on December 13, increasing the current outstanding
-registered issue count to eight.
+December 10–12 figures describe pre-commit session checkpoints. The December 13
+column records the verified first-session closeout. December 12 duration is
+estimated; December 13 first-session duration is confirmed. LA-010 was
+registered on December 13, increasing outstanding registered issues to eight.
+Total recorded development time through the first December 13 session is
+approximately 114 minutes; earlier sessions were not timed. The second-session
+column is a pre-commit checkpoint; LA-001 is resolved locally, reducing the
+outstanding count to seven. Session 2 duration is not yet confirmed.
 
 See [expenses](expenses.md) for the authoritative expense record
 and [known issues](known-issues.md) for the authoritative issue
@@ -39,10 +43,12 @@ register.
 ## 3. Repository checkpoint
 
 - Branch: `main`
-- Last verified commit: `65873b5`
-- Working tree: Clean at December 12 startup; December 12 website changes remain local as verified December 13.
-- Local and remote branches: Synchronized at December 11 close; HEAD and origin/main aligned locally on December 13. Fresh remote verification remains pending.
-- Current session changes: Pending final review, commit and push.
+- Last verified commit: `318dc63` (`318dc63290ab6ed5c3bdc5a38731eee277d99dcf`)
+- Working tree: Clean at December 13 first-session close and second-session startup.
+- Local and remote branches: Synchronized after fetching at December 13 first-session close; HEAD and origin/main aligned at second-session startup.
+- Current session changes: Blowfish submodule upgrade and documentation updates; final review, commit, push and synchronization pending.
+- Local Blowfish revision: `8c1b9f84606b97f9fa3ca474daf9f6fe98c0b49f` (v3.12.0-3-g8c1b9f84).
+- Parent repository still records the previous submodule revision at this checkpoint.
 - Production build: Successful.
 - Fresh production build: Successful.
 - Full release validation: Outstanding.
@@ -58,6 +64,7 @@ register.
 | `e7e7f06` | Reconcile known issues following production validation |
 | `08a67c1` | Update project status following documentation maintenance |
 | `65873b5` | Add About page and update project documentation |
+| `318dc63` | Add Under the Hood section and update project documentation |
 
 ## 4. Completed milestones
 
@@ -143,7 +150,15 @@ The About page was committed and pushed on December 11 (`65873b5`).
 - Disabled both draft flags and completed initial responsive testing.
 - Completed a fresh production build with 21 pages and verified selected links.
 
-The changes remain local, pending documentation, review, commit and push.
+The changes were committed and pushed on December 13 (`318dc63`). Repository synchronization and a clean working tree were verified.
+
+### Dependency compatibility and reliability engineering
+
+- Resolved LA-001 locally through a controlled upstream Blowfish revision upgrade.
+- Completed a fresh production build without the compatibility warning and nine manual regression checks.
+- Adopted the SRE philosophy (LA-TD-016), guided by https://sre.google/.
+- Integrated SRE practices into the decision log, development workflow and README.
+- Parent repository commit and push remain pending.
 
 ## 5. Content register
 
@@ -152,7 +167,7 @@ The changes remain local, pending documentation, review, commit and push.
 | Article | Section | Status | Commit |
 |---|---|---|---|
 | [Learning to Listen from the Musician’s Perspective](../content/behind-the-mix/learning-to-listen/index.md) | Behind the Mix | Publication-ready; website not deployed | `ef67477` |
-| [My First Day in the Workshop](../content/under-the-hood/my-first-day-in-the-workshop/index.md) | Under the Hood | Approved locally; temporary illustration; website not deployed | Pending |
+| [My First Day in the Workshop](../content/under-the-hood/my-first-day-in-the-workshop/index.md) | Under the Hood | Approved and committed; temporary illustration; website not deployed | `318dc63` |
 
 ### Standalone pages
 
@@ -165,7 +180,7 @@ The changes remain local, pending documentation, review, commit and push.
 | Section | Status |
 |---|---|
 | Behind the Mix | Established; first article completed |
-| Under the Hood | Established locally; first article completed |
+| Under the Hood | Established and committed; first article completed |
 
 Additional content sections will be introduced incrementally
 as meaningful learning experiences are prepared for publication.
@@ -179,7 +194,7 @@ register, investigation details and resolution criteria.
 
 | ID | Description | Status |
 |---|---|---|
-| LA-001 | Hugo and Blowfish compatibility warning | Open |
+| LA-001 | Hugo and Blowfish compatibility warning | Resolved locally |
 | LA-002 | ICC profile preservation in generated images | Investigation pending |
 | LA-003 | Navigation depends on unpublished content | Resolved |
 | LA-004 | Photograph privacy and publication review | Resolved |
@@ -197,8 +212,9 @@ editorial, privacy and photography review procedures.
 LA-005 remains partially validated until all release criteria
 have been satisfied.
 
-The December 12 production build completed successfully,
-but the Hugo and Blowfish compatibility warning remains present.
+The December 13 fresh production build completed successfully without the
+Hugo and Blowfish compatibility warning. LA-001 is resolved locally; parent
+repository commit and push remain pending. Full release validation is outstanding.
 
 Responsive browser testing has been expanded to include
 tablet viewport dimensions. Physical mobile device testing
@@ -220,7 +236,7 @@ December 11 development session.
 
 ### Technical validation
 
-- Resolve the Hugo and Blowfish compatibility warning.
+- Finalize the locally validated Blowfish upgrade through parent repository review, commit and synchronization.
 - Verify ICC profile preservation in generated images.
 - Complete production release validation.
 - Explicitly verify draft content exclusion.
@@ -243,11 +259,13 @@ December 11 development session.
 1. Complete PROJECT-STATUS.md version 1.3 — Completed December 13.
 2. Update architecture.md — Completed December 13.
 3. Update known-issues.md and register LA-010 — Completed December 13.
-4. Review, commit and push the approved changes.
-5. Verify repository synchronization and working tree status.
-6. Replace the temporary featured image with an original photograph.
-7. Begin deployment preparation, including LA-001, LA-002 and remaining release checks.
-8. Configure DNS and HTTPS, complete release validation and launch.
+4. Review, commit and push the approved changes — Completed December 13.
+5. Verify repository synchronization and working tree status — Completed December 13.
+6. Replace the temporary featured image with an original photograph — Deferred due to rain.
+7. Investigate LA-001 — Resolved locally December 13, session 2; parent commit and push pending.
+8. Complete session 2 documentation and repository closeout, including ChatGPT project instructions.
+9. Understand GitHub Pages deployment architecture and prepare LA-002 and remaining release checks — Deferred to next session.
+10. Configure deployment, DNS and HTTPS, complete release validation and launch.
 
 ## 8. Session log
 
@@ -570,7 +588,7 @@ Estimated development time: 60 minutes; exact duration unavailable.
 Documentation copy was truncated; original version 1.2 restored safely.
 Website changes preserved. No commit, push or deployment performed.
 
-### December 13, 2026 — Session startup (in progress)
+### December 13, 2026 — Session 1 (completed)
 
 Session started at 6:46 PM EST. Verified HEAD and origin/main at `65873b5`,
 modified menus.en.toml and params.toml, and untracked content/under-the-hood/.
@@ -581,7 +599,100 @@ known-issues.md to v1.3 and development-workflow.md to v1.3.
 Registered LA-010, bringing the outstanding issue count to eight.
 Formalized the command explanation and learning requirements.
 
-Final session duration, commit and synchronization remain pending.
+**Closeout:**
+
+- Session ended at 7:40 PM EST; confirmed duration: 54 minutes.
+- Reviewed all nine staged files; whitespace check passed.
+- Committed and pushed `318dc63` (Add Under the Hood section and update project documentation).
+- Verified matching HEAD and origin/main after fetching, clean working tree and 15 commits.
+- Completed five of seven session priorities, plus the development workflow update.
+- Original Jetta photograph deferred due to rain; disclosed temporary illustration retained.
+- Deployment preparation deferred to the next session. No deployment performed.
+- No additional expenditure recorded; total remains $6.68.
+
+### December 13, 2026 — Session 2 (in progress)
+
+Started at 8:23 PM EST with a target duration of 60 minutes. Verified the
+repository directory, clean working tree, aligned local and remote-tracking
+branches at `318dc63`, and PROJECT-STATUS.md v1.3.
+
+Objectives: reconcile the first session closeout in v1.4, investigate LA-001,
+understand GitHub Pages deployment architecture, and document findings before
+reviewing and committing approved changes. No public deployment or DNS changes
+planned for this session.
+
+**Investigation and implementation:**
+
+- Reconciled session 1 closeout in PROJECT-STATUS.md v1.4.
+- Confirmed Hugo 0.171.1+withdeploy on macOS ARM64 and previous Blowfish revision `2ae3b7921a5ec51b3d5234788825373db50575b5`.
+- Previous declared compatibility range: 0.168.0–0.171.0; installed Hugo exceeded the declared maximum.
+- Reviewed upstream remote, available revisions and candidate diffs. Selected the approved untagged upstream merge of PR #3194, `8c1b9f84606b97f9fa3ca474daf9f6fe98c0b49f` (v3.12.0-3-g8c1b9f84).
+- The selected revision changes only two upstream files, updating the declared range to 0.169.0–0.172.0 and the recorded latest Hugo version. No upstream files were modified locally.
+- Checked out the exact revision with detached HEAD; verified the submodule working tree was clean. Recorded the previous revision for rollback.
+- The declared extended requirement remains true; its independent effect was not verified. The selected revision is untagged.
+
+**Validation:**
+
+| Metric | December 12 baseline | December 13 session 2 |
+|---|---|---|
+| Pages | 21 | 21 |
+| Paginator pages | 0 | 0 |
+| Non-page files | 2 | 2 |
+| Static files | 7 | 7 |
+| Processed images | 4 | 4 |
+| Aliases | 3 | 3 |
+| Cleaned files | 0 | 0 |
+| Fresh production build duration | 70 ms | 69 ms |
+| Compatibility warning | Present | Absent |
+
+The existing development server rebuilt in 125 ms without an observed warning.
+Fresh server startup was not independently tested. The small build duration
+difference does not establish a performance improvement.
+
+All nine user-performed manual regression checks passed: homepage (both article
+cards and featured images), Behind the Mix section, Learning to Listen article,
+Under the Hood section, My First Day in the Workshop article, About page,
+navigation links, light/dark appearance and mobile viewport at 390 × 844.
+
+LA-001 is resolved locally. Full production release validation, physical mobile
+testing, generated image ICC verification and footer overlap investigation remain
+outstanding. See known-issues.md for details and decision-log.md (LA-TD-015) for
+selection rationale and rollback information.
+
+**SRE philosophy and documentation:**
+
+Adopted the SRE philosophy (LA-TD-016) as a practical engineering learning
+objective, preserving the primary website mission. Emphasized evidence-based
+changes, risk and blast radius, reversibility, corrective and regression testing,
+blameless learning and engineering practices proportionate to the system.
+
+| Document | Checkpoint |
+|---|---|
+| known-issues.md | v1.4 reviewed and verified locally |
+| decision-log.md | v1.2 reviewed and verified locally |
+| architecture.md | v1.3 reviewed and verified locally |
+| development-workflow.md | v1.4 reviewed and verified locally |
+| README.md | SRE section reviewed and verified locally |
+| PROJECT-STATUS.md | v1.5 prepared; review pending |
+| ChatGPT project instructions | SRE update pending |
+
+**Lessons learned:**
+
+- A compatibility declaration can lag behind the installed tool version.
+- Review upstream diffs and pin the smallest suitable revision rather than blindly upgrading.
+- Corrective testing establishes whether the intended fix works; regression testing checks previously working behavior.
+- Matching build counts do not alone establish functional equivalence.
+- Record residual risks and distinguish local validation from release validation.
+- Agree whether to continue or defer work when the session exceeds its time allocation.
+
+**Closeout checkpoint:**
+
+- Original 60-minute allocation exceeded; actual end time and duration not yet confirmed.
+- No additional expenditure recorded; total remains $6.68.
+- GitHub Pages architecture investigation deferred to the next session.
+- No deployment or DNS changes performed.
+- Final documentation review, parent repository staging, commit, push and synchronization remain pending.
+- Next milestone: understand GitHub Pages deployment architecture and prepare remaining release validation.
 
 ## 9. Maintaining this document
 

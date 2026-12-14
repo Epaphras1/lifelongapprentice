@@ -1,7 +1,7 @@
 # Lifelong Apprentice — Known Issues
 
 **Created:** December 6, 2026\
-**Version:** 1.3\
+**Version:** 1.4\
 **Last updated:** December 13, 2026
 
 ## 1. Purpose
@@ -14,7 +14,7 @@ Issues should be investigated, documented and resolved systematically rather tha
 
 | ID | Description | Priority | Status |
 |---|---|---|---|
-| LA-001 | Hugo and Blowfish compatibility warning | Medium | Open |
+| LA-001 | Hugo and Blowfish compatibility warning | Medium | Resolved |
 | LA-002 | ICC profile preservation in generated images | Low | Investigation pending |
 | LA-003 | Navigation depends on unpublished content | Medium | Resolved |
 | LA-004 | Photograph privacy and publication review | High | Resolved |
@@ -28,66 +28,6 @@ Issues should be investigated, documented and resolved systematically rather tha
 Priorities reflect the current development stage and may change as deployment approaches.
 
 ## 3. Open issues
-
-### LA-001 — Hugo and Blowfish compatibility warning
-
-**Identified:** December 5, 2026
-
-**Environment:**
-
-- Hugo: 0.171.1+withdeploy
-- Blowfish: v3.12.0-1-g2ae3b792
-- Operating system: macOS ARM64
-
-**Observed warning:**
-
-```text
-WARN Module "blowfish" is not compatible with this Hugo version:
-0.168.0/0.171.0 extended; run "hugo mod graph" for more information.
-```
-
-**Theme compatibility declaration:**
-
-```toml
-[module.hugoVersion]
-  extended = true
-  min = "0.168.0"
-  max = "0.171.0"
-```
-
-**Observations:**
-
-- Hugo 0.171.1 exceeds the declared maximum version of 0.171.0.
-- The installed Hugo version reports the withdeploy build identifier.
-- Whether the installed build satisfies the extended requirement has not been confirmed.
-- Local development server starts successfully.
-- Initial production build completed successfully.
-- Desktop and mobile layouts render correctly.
-- Featured photographs and hero images render correctly.
-- Additional production builds completed successfully on December 10, 2026.
-- A production build using a fresh temporary destination also completed successfully.
-- The December 11 fresh production build completed successfully after adding the About page.
-- The December 12 fresh production build generated 21 pages successfully after adding Under the Hood.
-- The compatibility warning remains present.
-
-**Impact:**
-
-No functional failure has been observed during testing. However, compatibility with all theme features has not been established.
-
-**Investigation plan:**
-
-1. Confirm the installed Hugo build capabilities.
-2. Review official Hugo and Blowfish compatibility requirements.
-3. Identify a supported Hugo and Blowfish version combination.
-4. Evaluate whether to change Hugo or update Blowfish.
-5. Repeat local and production build tests.
-6. Confirm that the warning has been resolved.
-
-Do not modify upstream theme compatibility declarations merely to suppress the warning.
-
-**Priority:** Medium; resolve before production deployment.
-
-**Status:** Open.
 
 ### LA-002 — ICC profile preservation in generated images
 
@@ -230,6 +170,23 @@ Using a temporary destination allows production output to be inspected independe
 - `git ls-files public/` returned no output, confirming no tracked files under public/ at this checkpoint.
 - Website changes remained local and uncommitted.
 
+**December 13, 2026 validation results:**
+
+| Metric | Result |
+|---|---|
+| Pages | 21 |
+| Paginator pages | 0 |
+| Non-page files | 2 |
+| Static files | 7 |
+| Processed images | 4 |
+| Aliases | 3 |
+| Cleaned | 0 |
+| Fresh build time | 69 ms |
+| Production build | Successful |
+| Compatibility warning | Absent |
+
+The fresh production build after the Blowfish upgrade matched the previous output counts. All nine local manual regression checks passed. This does not replace final production artifact and deployed-site validation.
+
 **Build artifact observation:**
 
 The existing public directory contained four generated image variants for the first article, while the fresh production build contained only two.
@@ -241,7 +198,7 @@ This demonstrates the importance of using a clean output directory when validati
 **Required checks:**
 
 - [x] Build completes successfully.
-- [ ] Compatibility warnings are addressed.
+- [x] Compatibility warning addressed under LA-001 on December 13; repeat at release.
 - [ ] Draft content is excluded.
 - [ ] All navigation links resolve correctly.
 - [ ] Images and other assets render correctly in the production website.
@@ -254,7 +211,6 @@ The clean Git working tree following the December 10 production builds provides 
 
 **Outstanding validation:**
 
-- Resolve the Hugo and Blowfish compatibility warning under LA-001.
 - Complete generated image color profile validation under LA-002.
 - Verify all production navigation links.
 - Confirm draft content exclusion.
@@ -396,6 +352,11 @@ Homepage, section and article layouts rendered successfully during initial visua
 - These were visual browser checks, not complete navigation or physical device validation.
 - Full responsive section and article coverage remains outstanding.
 
+**December 13, 2026 update:**
+
+- User reported the 390 × 844 mobile layout regression check passed after the Blowfish upgrade.
+- Physical device testing and the separately registered footer overlap issue LA-010 remain outstanding.
+
 **Outstanding validation:**
 
 - Physical smartphone testing.
@@ -409,6 +370,107 @@ Homepage, section and article layouts rendered successfully during initial visua
 **Status:** Pending.
 
 ## 5. Resolved issues
+
+### LA-001 — Hugo and Blowfish compatibility warning
+
+**Identified:** December 5, 2026
+
+**Environment:**
+
+- Hugo: 0.171.1+withdeploy
+- Blowfish: v3.12.0-1-g2ae3b792
+- Operating system: macOS ARM64
+
+**Observed warning:**
+
+```text
+WARN Module "blowfish" is not compatible with this Hugo version:
+0.168.0/0.171.0 extended; run "hugo mod graph" for more information.
+```
+
+**Theme compatibility declaration:**
+
+```toml
+[module.hugoVersion]
+  extended = true
+  min = "0.168.0"
+  max = "0.171.0"
+```
+
+**Observations before resolution:**
+
+- Hugo 0.171.1 exceeds the declared maximum version of 0.171.0.
+- The installed Hugo version reports the withdeploy build identifier.
+- Whether the installed build satisfies the extended requirement has not been confirmed.
+- Local development server starts successfully.
+- Initial production build completed successfully.
+- Desktop and mobile layouts render correctly.
+- Featured photographs and hero images render correctly.
+- Additional production builds completed successfully on December 10, 2026.
+- A production build using a fresh temporary destination also completed successfully.
+- The December 11 fresh production build completed successfully after adding the About page.
+- The December 12 fresh production build generated 21 pages successfully after adding Under the Hood.
+- The compatibility warning remains present.
+
+**Impact:**
+
+No functional failure has been observed during testing. However, compatibility with all theme features has not been established.
+
+**Investigation plan:**
+
+1. Confirm the installed Hugo build capabilities.
+2. Review official Hugo and Blowfish compatibility requirements.
+3. Identify a supported Hugo and Blowfish version combination.
+4. Evaluate whether to change Hugo or update Blowfish.
+5. Repeat local and production build tests.
+6. Confirm that the warning has been resolved.
+
+Do not modify upstream theme compatibility declarations merely to suppress the warning.
+
+**Priority:** Medium; resolve before production deployment.
+
+**December 13, 2026 investigation and resolution:**
+
+- Confirmed Hugo 0.171.1+withdeploy on macOS ARM64 and the official Blowfish upstream repository.
+- Fetched upstream revisions and reviewed the compatibility change in ad05f1d6 and merged PR #3194.
+- Selected the minimal merged revision 8c1b9f84 rather than the newer upstream main revision containing unrelated dependency changes.
+- User approved the upgrade; the submodule was checked out at the selected revision in detached HEAD state.
+- No upstream files were edited locally and Hugo was not downgraded.
+
+**Root cause:** Hugo 0.171.1 exceeded the theme's declared maximum of 0.171.0. The separate extended-build requirement was not independently verified; the updated declaration retains extended = true.
+
+**Resolution:** Adopt upstream PR #3194, which declares Hugo 0.169.0 through 0.172.0 as supported.
+
+| Attribute | Previous | Updated |
+|---|---|---|
+| Blowfish revision | `2ae3b7921a5ec51b3d5234788825373db50575b5` | `8c1b9f84606b97f9fa3ca474daf9f6fe98c0b49f` |
+| Git description | v3.12.0-1-g2ae3b792 | v3.12.0-3-g8c1b9f84 |
+| Hugo version | 0.171.1+withdeploy | 0.171.1+withdeploy |
+
+**Validation:**
+
+- Fresh production build completed in 69 ms without compatibility warnings or build errors: 21 pages, 0 paginator pages, 2 non-page files, 7 static files, 4 processed images, 3 aliases and 0 cleaned files. Output counts matched the December 12 baseline.
+- Existing development server automatically rebuilt in 125 ms without an observed compatibility warning. Fresh server startup was not independently tested.
+- User reported all nine manual regression checks passed: homepage and featured images, Behind the Mix section, Learning to Listen article, Under the Hood section, My First Day in the Workshop article, About page, navigation links, light and dark appearance, and mobile layout at 390 × 844 pixels.
+- Full production release validation and physical mobile testing remain outstanding under LA-005 and LA-009.
+
+**Rollback:** Before committing, restore the previous submodule revision if necessary:
+
+```bash
+git -C themes/blowfish checkout --detach 2ae3b7921a5ec51b3d5234788825373db50575b5
+```
+
+After committing, coordinate any rollback with the parent repository's recorded submodule revision and repeat build and regression tests.
+
+**Residual risk:** The selected upstream revision is untagged. Review future tagged releases before upgrading again.
+
+**Lesson learned:** Prefer minimal, reviewed, reversible upstream changes. Validate the intended fix and previously working functionality before accepting a dependency upgrade.
+
+**Resolved:** December 13, 2026 (local validation).
+
+**Git commit:** Parent repository commit and synchronization pending at this checkpoint.
+
+**Status:** Resolved.
 
 ### LA-R001 — ICC profile removed during metadata cleaning
 

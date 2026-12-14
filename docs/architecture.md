@@ -2,7 +2,7 @@
 
 **Created:** December 6, 2026\
 **Last updated:** December 13, 2026\
-**Version:** 1.2\
+**Version:** 1.3\
 **Status:** Under development
 
 ## 1. Project overview
@@ -59,8 +59,10 @@ Markdown content + Photographs
              |
      Local development server
              |
-       localhost:1313
+       localhost:<port>
 ```
+
+The local server URL is reported by Hugo at startup; the port may vary. The December 13 session used http://localhost:50620/.
 
 ### Planned production architecture
 
@@ -122,6 +124,23 @@ Project-specific configuration is maintained under `config/_default/`, separatel
 Native theme capabilities should be used before introducing custom HTML, CSS or JavaScript.
 
 Hugo Gallery serves as visual inspiration rather than an additional installed theme.
+
+### Dependency baseline — December 13, 2026
+
+| Attribute | Current local value |
+|---|---|
+| Hugo | 0.171.1+withdeploy |
+| Platform | macOS ARM64 |
+| Blowfish Git description | v3.12.0-3-g8c1b9f84 |
+| Blowfish revision | `8c1b9f84606b97f9fa3ca474daf9f6fe98c0b49f` |
+| Declared Hugo compatibility | 0.169.0–0.172.0 |
+| Declared extended requirement | true |
+
+The selected revision is the untagged upstream merge of PR #3194. The previous revision was `2ae3b7921a5ec51b3d5234788825373db50575b5`. The parent repository update remains pending commit and push at this checkpoint.
+
+No upstream theme files were modified locally. The extended-build requirement has not been independently verified.
+
+See [decision log](decision-log.md) (LA-TD-015) for the selection rationale and [known issues](known-issues.md) (LA-001) for validation and rollback details.
 
 ## 7. Content architecture
 
@@ -226,13 +245,13 @@ Desktop and initial responsive layouts have been reviewed. Featured images, arti
 
 Under the Hood and its first article were completed locally on December 12. The article currently uses a disclosed temporary AI-generated illustration pending replacement with an original photograph.
 
-A fresh production build on December 12 generated 21 pages successfully. Generated content and selected navigation links were verified. The new section remains pending repository review, commit and push as of the December 13 checkpoint.
+A fresh production build on December 12 generated 21 pages successfully. Generated content and selected navigation links were verified. The new section and associated documentation were committed and pushed on December 13 (318dc63); repository synchronization was verified.
 
 Full release validation, physical mobile device testing and investigation of a minor mobile footer overlap remain outstanding.
 
 GitHub Pages deployment, production DNS configuration and HTTPS remain outstanding.
 
-A Hugo and Blowfish version compatibility warning remains under investigation.
+The Hugo and Blowfish compatibility warning (LA-001) was resolved locally on December 13 through the pinned upstream revision. A fresh production build completed in 69 ms without the warning, with all output counts matching the December 12 baseline. The existing development server rebuilt in 125 ms without an observed warning, and all nine manual regression checks passed. Fresh server startup was not independently tested. The dependency upgrade remains pending parent repository commit and push; full production release validation remains outstanding.
 
 ## 11. Related documentation
 
