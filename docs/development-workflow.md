@@ -1,8 +1,8 @@
 # Lifelong Apprentice — Development Workflow
 
 **Created:** December 6, 2026\
-**Last updated:** December 11, 2026\
-**Version:** 1.2\
+**Last updated:** December 13, 2026\
+**Version:** 1.3\
 **Environment:** macOS
 
 ## 1. Purpose
@@ -144,7 +144,7 @@ Keep new pages in draft until their content and presentation have been reviewed 
 The learning sections displayed in the homepage recent articles list are explicitly configured in `config/_default/params.toml`.
 
 ```toml
-mainSections = ["behind-the-mix"]
+mainSections = ["behind-the-mix", "under-the-hood"]
 ```
 
 When creating a new learning section:
@@ -357,5 +357,24 @@ Learn by doing.
 Build incrementally, test changes and prefer simple, maintainable solutions.
 
 The objective is not simply to build a website, but to understand how it works.
+
+### Command explanation and learning
+
+Before introducing a new command, explain:
+
+- The command name and its meaning, where applicable.
+- What the command does.
+- The purpose of its options and arguments.
+- Why the command is being used in the current context.
+- Whether it is read-only or modifies local or remote state.
+- The expected output or behavior.
+
+Provide the command after explaining these details.
+
+Review actual command output against expectations before proceeding.
+
+Previously explained commands may be reused without repeating the full explanation unless clarification is needed.
+
+The objective is to develop independent technical understanding rather than simply follow instructions.
 
 **Always curious. Always learning.**

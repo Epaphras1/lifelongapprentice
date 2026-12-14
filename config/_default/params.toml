@@ -17,7 +17,7 @@ enableStructuredBreadcrumbs = false
 
 replyByEmail = false
 
-mainSections = ["behind-the-mix"]
+mainSections = ["behind-the-mix", "under-the-hood"]
 # robots = ""
 
 disableImageOptimization = false

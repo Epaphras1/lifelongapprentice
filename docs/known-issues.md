@@ -1,8 +1,8 @@
 # Lifelong Apprentice — Known Issues
 
 **Created:** December 6, 2026\
-**Version:** 1.2\
-**Last updated:** December 11, 2026
+**Version:** 1.3\
+**Last updated:** December 13, 2026
 
 ## 1. Purpose
 
@@ -23,6 +23,7 @@ Issues should be investigated, documented and resolved systematically rather tha
 | LA-007 | Custom domain DNS configuration | Medium | Planned |
 | LA-008 | HTTPS configuration | High | Planned |
 | LA-009 | Physical mobile device testing | Low | Pending |
+| LA-010 | Mobile scroll-to-top button overlaps footer attribution | Low | Open |
 
 Priorities reflect the current development stage and may change as deployment approaches.
 
@@ -66,6 +67,7 @@ WARN Module "blowfish" is not compatible with this Hugo version:
 - Additional production builds completed successfully on December 10, 2026.
 - A production build using a fresh temporary destination also completed successfully.
 - The December 11 fresh production build completed successfully after adding the About page.
+- The December 12 fresh production build generated 21 pages successfully after adding Under the Hood.
 - The compatibility warning remains present.
 
 **Impact:**
@@ -109,6 +111,15 @@ A production build using a fresh temporary destination identified two generated 
 The existing public directory contained two additional image variants that were not present in the fresh build.
 
 Future color profile validation should use the image variants produced by a fresh production build rather than relying on an existing output directory.
+
+**December 12, 2026 update:**
+
+The fresh production build generated two variants for My First Day in the Workshop:
+
+- featured_hu_d8c582a4d088e7b8.jpg (140K)
+- featured_hu_f0951fa0192dc011.jpg (46K)
+
+The temporary source illustration (341K) contains an sRGB ICC profile. Generated variant profiles have not been verified. Repeat validation when the original photograph replaces the illustration.
 
 **Investigation plan:**
 
@@ -195,6 +206,30 @@ Using a temporary destination allows production output to be inspected independe
 - Local homepage recent articles list retained the existing article and excluded About.
 - Website source changes remained uncommitted at the time of validation.
 
+**December 12, 2026 validation results:**
+
+| Metric | Result |
+|---|---|
+| Pages | 21 |
+| Paginator pages | 0 |
+| Non-page files | 2 |
+| Static files | 7 |
+| Processed images | 4 |
+| Aliases | 3 |
+| Fresh build time | 70 ms |
+| Production build | Successful |
+| Compatibility warning | Present |
+
+**Completed validation:**
+
+- Under the Hood section and first article approved; both draft flags verified false.
+- Fresh build generated homepage, About, both learning sections and both articles.
+- Homepage links to both sections, both articles and About matched generated paths.
+- Under the Hood section linked to its article.
+- Source illustration and two generated image variants were present.
+- `git ls-files public/` returned no output, confirming no tracked files under public/ at this checkpoint.
+- Website changes remained local and uncommitted.
+
 **Build artifact observation:**
 
 The existing public directory contained four generated image variants for the first article, while the fresh production build contained only two.
@@ -210,12 +245,12 @@ This demonstrates the importance of using a clean output directory when validati
 - [ ] Draft content is excluded.
 - [ ] All navigation links resolve correctly.
 - [ ] Images and other assets render correctly in the production website.
-- [ ] Generated files remain excluded from source control.
+- [x] Generated files under public/ are not tracked at the December 12 checkpoint; repeat at release.
 - [ ] Production URLs use the intended domain.
 
 Navigation validation for Behind the Mix has been completed under LA-003. The December 11 fresh build also verified homepage links to About and the existing learning content. Full website navigation validation remains outstanding.
 
-The clean Git working tree following the December 10 production builds provides initial evidence that production builds do not introduce tracked changes. Source control exclusion should be explicitly verified during final release validation.
+The clean Git working tree following the December 10 production builds provides initial evidence that production builds do not introduce tracked changes. The December 12 check explicitly verified that no files under public/ were tracked. Repeat this check during final release validation.
 
 **Outstanding validation:**
 
@@ -224,7 +259,7 @@ The clean Git working tree following the December 10 production builds provides 
 - Verify all production navigation links.
 - Confirm draft content exclusion.
 - Verify production image and asset rendering.
-- Confirm generated output is excluded from source control.
+- Reconfirm generated output is excluded from source control at release.
 - Validate production URLs against the intended domain.
 - Repeat production validation after subsequent website changes.
 
@@ -237,6 +272,32 @@ Use a clean output destination when validating production artifacts.
 **Priority:** High.
 
 **Status:** Partially validated.
+
+### LA-010 — Mobile scroll-to-top button overlaps footer attribution
+
+**Identified:** December 12, 2026
+
+**Environment:** Firefox Responsive Design Mode, 390 × 844 pixels, light appearance.
+
+**Observed behavior:** At the bottom of My First Day in the Workshop, the scroll-to-top control visually overlaps the footer attribution.
+
+**Expected behavior:** Footer attribution and scroll-to-top control remain visually distinct and usable.
+
+**Impact:** Minor visual overlap; functional impact has not been established.
+
+**Investigation plan:**
+
+- Reproduce on the affected article and check other pages.
+- Compare viewport sizes, light and dark modes, and physical devices.
+- Inspect native Blowfish footer and scroll-to-top behavior.
+- Evaluate native configuration options before considering custom CSS.
+- Verify footer readability and control usability after any change.
+
+**Root cause:** Not established.
+
+**Priority:** Low.
+
+**Status:** Open.
 
 ## 4. Deployment dependencies
 
@@ -324,6 +385,16 @@ Homepage, section and article layouts rendered successfully during initial visua
 - About page responsive layouts reviewed at 320 × 480, 390 × 844 and 768 × 1024 pixels.
 - Light and dark appearance modes reviewed successfully.
 - Physical device testing remains outstanding.
+
+**December 12, 2026 update:**
+
+- Homepage reviewed at 390 × 884 and 768 × 1024 pixels; cards stacked on mobile and appeared side by side on tablet.
+- Homepage top reviewed at 320 × 480 pixels; below-fold review remains outstanding.
+- Mobile menu reviewed at 390 × 844 pixels; all three navigation items were visible.
+- Automotive article top reviewed in dark mode at 390 × 844 pixels.
+- Article bottom reviewed in light mode at 390 × 844 pixels; footer overlap recorded under LA-010.
+- These were visual browser checks, not complete navigation or physical device validation.
+- Full responsive section and article coverage remains outstanding.
 
 **Outstanding validation:**
 

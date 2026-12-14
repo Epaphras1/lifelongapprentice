@@ -1,8 +1,8 @@
 # Lifelong Apprentice — Technical Architecture
 
 **Created:** December 6, 2026\
-**Last updated:** December 11, 2026\
-**Version:** 1.1\
+**Last updated:** December 13, 2026\
+**Version:** 1.2\
 **Status:** Under development
 
 ## 1. Project overview
@@ -139,6 +139,8 @@ Standalone pages are accessible through the website navigation but are excluded 
 
 The first learning section is Behind the Mix, documenting experiences in live sound and audio engineering.
 
+The second learning section is Under the Hood, documenting experiences in automotive repair and maintenance.
+
 Individual articles use Hugo leaf bundles, allowing photographs and article content to be maintained together.
 
 ### Current content structure
@@ -147,9 +149,14 @@ Individual articles use Hugo leaf bundles, allowing photographs and article cont
 content/
 ├── about/
 │   └── index.md
-└── behind-the-mix/
+├── behind-the-mix/
+│   ├── _index.md
+│   └── learning-to-listen/
+│       ├── index.md
+│       └── featured.jpg
+└── under-the-hood/
     ├── _index.md
-    └── learning-to-listen/
+    └── my-first-day-in-the-workshop/
         ├── index.md
         └── featured.jpg
 ```
@@ -161,12 +168,24 @@ The Blowfish `mainSections` parameter explicitly defines which content sections 
 The configuration is maintained in `config/_default/params.toml`:
 
 ```toml
-mainSections = ["behind-the-mix"]
+mainSections = ["behind-the-mix", "under-the-hood"]
 ```
 
 Additional learning sections should be added to this configuration when they are intended to appear in the homepage recent articles list.
 
 Standalone pages should remain excluded unless the website design requirements change.
+
+### Main navigation
+
+Navigation is maintained in `config/_default/menus.en.toml` using native Hugo menu entries.
+
+| Menu item | pageRef | Weight |
+|---|---|---:|
+| Behind the Mix | behind-the-mix | 10 |
+| Under the Hood | under-the-hood | 20 |
+| About | about | 30 |
+
+Lower weights appear first. Navigation entries are introduced incrementally as their associated content is approved. Homepage content selection is configured separately from navigation.
 
 ### Page presentation
 
@@ -203,7 +222,13 @@ Hugo's draft setting controls website publication, not GitHub repository visibil
 
 The website currently operates in a local development environment.
 
-Desktop and initial mobile layouts have been successfully reviewed. Featured images, article hero images and local navigation have been tested.
+Desktop and initial responsive layouts have been reviewed. Featured images, article hero images and selected local navigation paths have been tested.
+
+Under the Hood and its first article were completed locally on December 12. The article currently uses a disclosed temporary AI-generated illustration pending replacement with an original photograph.
+
+A fresh production build on December 12 generated 21 pages successfully. Generated content and selected navigation links were verified. The new section remains pending repository review, commit and push as of the December 13 checkpoint.
+
+Full release validation, physical mobile device testing and investigation of a minor mobile footer overlap remain outstanding.
 
 GitHub Pages deployment, production DNS configuration and HTTPS remain outstanding.
 
